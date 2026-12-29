@@ -1,0 +1,36 @@
+# Playback Details for Kodi
+
+A Kodi service that shows the stream details for four seconds when a video starts. It works independently of the skin and playback source.
+
+```text
+4K · HEVC · Dolby Vision
+23.976 fps · TrueHD · 6 ch
+```
+
+The notification is silent. It uses the resolution, video codec, HDR type, frame rate, audio codec and channel count reported by Kodi. Missing fields are omitted. The service skips live TV and audio-only playback. It makes no network requests and stores no viewing history.
+
+## Install
+
+Tested on Kodi 21.2 (Omega). Install the repository once to receive updates through Kodi.
+
+1. Download the [Playback Details repository ZIP](https://github.com/sokratisg/service.playbackdetails/releases/latest/download/repository.playbackdetails-1.0.0.zip) and make it available to Kodi.
+2. Open **Settings → Add-ons → Install from zip file** and select the downloaded ZIP. If prompted, review the warning about unknown sources. You can turn that setting off again after installing the repository.
+3. Choose **Install from repository → Playback Details Repository → Services → Playback Details → Install**.
+4. Play a video. The notification appears after a short delay while Kodi reads the stream details.
+
+If you installed the service manually, open **Playback Details → Versions** and select the version from **Playback Details Repository**. Leave **Auto-update** enabled to get new releases.
+
+Kodi shares the add-on files across profiles. In each profile, use **My add-ons → Services → Playback Details** to enable or disable the notification.
+
+## Tests and releases
+
+Run the offline tests and build the release files with Python 3.9 or newer. No Kodi installation or third-party Python packages are needed.
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 package.py
+```
+
+GitHub Actions runs the tests on pull requests, pushes to `main` and version tags. To publish, update the version in `service.playbackdetails/addon.xml`, commit the change and push an annotated tag matching the version, e.g. `v0.2.0`. Use the tag message for the release notes.
+
+The release job publishes the two ZIPs, the Kodi catalogue and SHA-256 checksums. Kodi reads the catalogue from the latest GitHub release. Each package URL points to a specific release so clients with an older catalogue can still fetch that version.

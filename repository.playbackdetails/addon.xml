@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="repository.playbackdetails" name="Playback Details Repository" version="1.0.0" provider-name="sokratisg">
+  <extension point="xbmc.addon.repository" name="Playback Details Repository">
+    <dir>
+      <info>https://github.com/sokratisg/service.playbackdetails/releases/latest/download/addons.xml</info>
+      <checksum verify="sha256">https://github.com/sokratisg/service.playbackdetails/releases/latest/download/addons.xml.sha256</checksum>
+      <datadir zip="true">https://github.com/sokratisg/service.playbackdetails/releases/download/</datadir>
+      <hashes>sha256</hashes>
+    </dir>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Install and update Playback Details from GitHub Releases.</summary>
+    <description lang="en_GB">Provides the Playback Details service and its Kodi repository.</description>
+    <platform>all</platform>
+    <source>https://github.com/sokratisg/service.playbackdetails</source>
+  </extension>
+</addon>
