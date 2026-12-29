@@ -40,15 +40,17 @@ class PackageTest(unittest.TestCase):
 
         for addon in index:
             addon_id = addon.attrib["id"]
+            self.assertEqual(addon.findtext("extension/license"), "LicenseRef-MITNC-1.0")
             filename = f"{addon_id}-{addon.attrib['version']}.zip"
             self.assertEqual(addon.findtext("extension/path"), f"{tag}/{filename}")
             with zipfile.ZipFile(self.dest / filename) as archive:
-                files = [f"{addon_id}/addon.xml"]
+                files = [f"{addon_id}/addon.xml", f"{addon_id}/LICENSE"]
                 if addon_id == service:
                     files.append(f"{addon_id}/service.py")
                 self.assertCountEqual(archive.namelist(), files)
                 for path in files:
-                    self.assertEqual(archive.read(path), (ROOT / path).read_bytes())
+                    source = ROOT / "LICENSE" if path.endswith("/LICENSE") else ROOT / path
+                    self.assertEqual(archive.read(path), source.read_bytes())
         for path in self.dest.iterdir():
             if path.suffix in (".xml", ".zip"):
                 digest = hashlib.sha256(path.read_bytes()).hexdigest()

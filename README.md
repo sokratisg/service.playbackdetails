@@ -13,7 +13,7 @@ The notification is silent. It uses the resolution, video codec, HDR type, frame
 
 Tested on Kodi 21.2 (Omega). Install the repository once to receive updates through Kodi.
 
-1. Download the [Playback Details repository ZIP](https://github.com/sokratisg/service.playbackdetails/releases/latest/download/repository.playbackdetails-1.0.0.zip) and make it available to Kodi.
+1. Download the [Playback Details repository ZIP](https://github.com/sokratisg/service.playbackdetails/releases/download/v0.2.1/repository.playbackdetails-1.0.1.zip) and make it available to Kodi.
 2. Open **Settings → Add-ons → Install from zip file** and select the downloaded ZIP. If prompted, review the warning about unknown sources. You can turn that setting off again after installing the repository.
 3. Choose **Install from repository → Playback Details Repository → Services → Playback Details → Install**.
 4. Play a video. The notification appears after a short delay while Kodi reads the stream details.
@@ -34,3 +34,9 @@ python3 package.py
 GitHub Actions runs the tests on pull requests, pushes to `main` and version tags. To publish, update the version in `service.playbackdetails/addon.xml`, commit the change and push an annotated tag matching the version, e.g. `v0.2.0`. Use the tag message for the release notes.
 
 The release job publishes the two ZIPs, the Kodi catalogue and SHA-256 checksums. Kodi reads the catalogue from the latest GitHub release. Each package URL points to a specific release so clients with an older catalogue can still fetch that version.
+
+## License
+
+Playback Details and its Kodi repository use the source-available [MIT + NO CLAUDE 1.0 license](LICENSE) (`MITNC-1.0`). Both ZIPs include the full license.
+
+Section 2 excludes Anthropic, its affiliates and anyone acting on their behalf. Redistributors must preserve the exclusion. Under [section 2(c)](LICENSE#L61-L70), independent users can use their own tools, including Claude Code, for their own non-Anthropic purposes.
