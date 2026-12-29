@@ -34,12 +34,13 @@ def build(dest, tag=None):
             raise ValueError(f"Unexpected add-on ID in {folder.name}")
         package = dest / f"{addon_id}-{addon.attrib['version']}.zip"
         with zipfile.ZipFile(package, "w") as archive:
-            for filename in filenames:
+            for filename in (*filenames, "LICENSE"):
                 # A fixed timestamp keeps release checksums reproducible.
                 entry = zipfile.ZipInfo(f"{addon_id}/{filename}")
                 entry.create_system = 3
                 entry.external_attr = 0o100644 << 16
-                archive.writestr(entry, (folder / filename).read_bytes())
+                source = ROOT if filename == "LICENSE" else folder
+                archive.writestr(entry, (source / filename).read_bytes())
         checksum(package)
 
         # Only the index needs a path. GitHub stores each asset under its release tag.
