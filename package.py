@@ -9,7 +9,10 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent
 FILES = {
-    "service.playbackdetails": ("addon.xml", "service.py"),
+    "service.playbackdetails": (
+        "addon.xml", "service.py", "resources/settings.xml",
+        "resources/language/resource.language.en_gb/strings.po",
+    ),
     "repository.playbackdetails": ("addon.xml",),
 }
 
