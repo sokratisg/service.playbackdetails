@@ -1,0 +1,86 @@
+# Kodi Media Center language file
+# Addon Name: Playback Details
+# Addon id: service.playbackdetails
+msgid ""
+msgstr ""
+"Project-Id-Version: Playback Details\n"
+"Language: en_GB\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "#30000"
+msgid "Banner"
+msgstr ""
+
+msgctxt "#30001"
+msgid "Duration (seconds)"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Video"
+msgstr ""
+
+msgctxt "#30003"
+msgid "Resolution"
+msgstr ""
+
+msgctxt "#30004"
+msgid "Off"
+msgstr ""
+
+msgctxt "#30005"
+msgid "Short (4K)"
+msgstr ""
+
+msgctxt "#30006"
+msgid "Exact (3840×2160)"
+msgstr ""
+
+msgctxt "#30007"
+msgid "Video codec"
+msgstr ""
+
+msgctxt "#30008"
+msgid "HDR format"
+msgstr ""
+
+msgctxt "#30009"
+msgid "Video bitrate"
+msgstr ""
+
+msgctxt "#30010"
+msgid "Frame rate"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Audio and subtitles"
+msgstr ""
+
+msgctxt "#30012"
+msgid "Audio language"
+msgstr ""
+
+msgctxt "#30013"
+msgid "Audio codec"
+msgstr ""
+
+msgctxt "#30014"
+msgid "Channel count"
+msgstr ""
+
+msgctxt "#30015"
+msgid "{0} subs"
+msgstr ""
+
+msgctxt "#30016"
+msgid "Subs on"
+msgstr ""
+
+msgctxt "#30017"
+msgid "Subs off"
+msgstr ""
+
+msgctxt "#30018"
+msgid "Subtitle status and language"
+msgstr ""

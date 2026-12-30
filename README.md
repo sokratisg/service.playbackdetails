@@ -1,13 +1,24 @@
 # Playback Details for Kodi
 
-A Kodi service that shows the stream details for four seconds when a video starts. It works independently of the skin and playback source.
+A Kodi service that shows a silent banner when a video starts. It works independently of the skin and playback source.
 
 ```text
-4K · HEVC · Dolby Vision
-23.976 fps · TrueHD · 6 ch
+4K · HEVC · Dolby Vision · 32.4 Mb/s
+23.976 fps · EN TrueHD 6 ch · Greek subs
 ```
 
-The notification is silent. It uses the resolution, video codec, HDR type, frame rate, audio codec and channel count reported by Kodi. Missing fields are omitted. The service skips live TV and audio-only playback. It makes no network requests and stores no viewing history.
+The banner uses the active stream details reported by Kodi. In this example the selected audio is English and the subtitles are Greek. The service skips live TV and audio-only playback. It makes no network requests and stores no viewing history.
+
+## Configure the banner
+
+Open **Settings → Add-ons → My add-ons → Services → Playback Details → Configure**. Save with **OK**. Changes apply to the next video in that profile.
+
+- **Duration** defaults to six seconds. Choose 2–15 seconds in one-second steps.
+- **Resolution** defaults to **Short** (4K). Choose **Exact** for dimensions such as 3840×1608 or **Off** to hide resolution. If dimensions are unavailable, **Exact** falls back to the short label.
+- **Video** lets you toggle the video codec, HDR format, video bitrate and frame rate. The bitrate is the value reported for the video stream, in Mb/s or kb/s.
+- **Audio and subtitles** lets you toggle the audio language, audio codec, channel count and subtitle status. Audio uses a two-letter code. When subtitle tracks exist, the banner shows the language name (or code if unavailable), “Subs on” for an unlabelled track, or “Subs off” when disabled.
+
+All fields are enabled by default. Missing values are omitted. If every field is hidden or unavailable, no notification appears.
 
 ## Install
 

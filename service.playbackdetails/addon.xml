@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="service.playbackdetails" name="Playback Details" version="0.2.1" provider-name="sokratisg">
+<addon id="service.playbackdetails" name="Playback Details" version="0.3.0" provider-name="sokratisg">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
   </requires>
   <extension point="xbmc.service" library="service.py"/>
   <extension point="xbmc.addon.metadata">
     <summary lang="en_GB">Briefly show stream details when a video starts.</summary>
-    <description lang="en_GB">A silent four-second notification shows the resolution, video codec, HDR type, frame rate, audio codec and channel count Kodi reports. Missing fields are omitted. Skips live TV and audio-only playback.</description>
+    <description lang="en_GB">Choose which video, audio and subtitle details appear when playback starts. The silent banner lasts six seconds by default. It skips missing details, live TV and audio-only playback.</description>
+    <news>Choose the duration and each field per profile. New details include exact video dimensions, video bitrate, audio language and subtitle status.</news>
     <platform>all</platform>
     <license>LicenseRef-MITNC-1.0</license>
     <source>https://github.com/sokratisg/service.playbackdetails</source>

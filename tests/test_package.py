@@ -46,7 +46,11 @@ class PackageTest(unittest.TestCase):
             with zipfile.ZipFile(self.dest / filename) as archive:
                 files = [f"{addon_id}/addon.xml", f"{addon_id}/LICENSE"]
                 if addon_id == service:
-                    files.append(f"{addon_id}/service.py")
+                    files.extend([
+                        f"{addon_id}/service.py",
+                        f"{addon_id}/resources/settings.xml",
+                        f"{addon_id}/resources/language/resource.language.en_gb/strings.po",
+                    ])
                 self.assertCountEqual(archive.namelist(), files)
                 for path in files:
                     source = ROOT / "LICENSE" if path.endswith("/LICENSE") else ROOT / path
